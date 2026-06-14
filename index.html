@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumpleaños de Isbelia Gutiérrez - 69 Años</title>
+    <meta name="description" content="Estás cordialmente invitado(a) a celebrar los 69 años de Isbelia Gutiérrez. ¡Te esperamos!">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream: #FAF7F2;
+            --cream-dark: #F0EBE3;
+            --gold: #C9A96E;
+            --gold-light: #D4BC8B;
+            --gold-dark: #A8884E;
+            --charcoal: #2C2C2C;
+            --charcoal-light: #4A4A4A;
+            --blush: #E8D5C4;
+            --blush-light: #F2E6DA;
+            --taupe: #8B7D6B;
+            --white: #FFFFFF;
+            --shadow-soft: 0 4px 30px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--cream); display: flex; align-items: center; justify-content: center;
+            z-index: 9999; transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loading-content { text-align: center; }
+        .loading-flower { font-size: 3rem; animation: pulse 1.5s ease-in-out infinite; }
+        .loading-text {
+            font-family: 'Cormorant Garant', serif; font-size: 1.2rem; color: var(--taupe);
+            margin-top: 1rem; letter-spacing: 3px; text-transform: uppercase;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+
+        /* ===== INTRO INTERACTIVA (CARTA) ===== */
+        .intro-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--charcoal); z-index: 8000; display: flex;
+            align-items: center; justify-content: center; transition: opacity 1s ease, visibility 1s ease;
+        }
+        .intro-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+        .intro-container { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        
+        .envelope-view, .letter-view {
+            position: absolute; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; text-align: center; transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .view-hidden { opacity: 0; transform: scale(0.9); pointer-events: none; visibility: hidden; }
+        .envelope-icon { margin-bottom: 1.5rem; animation: bounce 2s infinite; }
+        .envelope-title {
+            font-family: 'Playfair Display', serif; color: var(--gold-light);
+            font-size: 2.5rem; font-style: italic; margin-bottom: 2rem; letter-spacing: 2px;
+        }
+
+        .gold-btn {
+            background: var(--gold); color: var(--white); border: none; padding: 1rem 2.5rem;
+            font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 3px; text-transform: uppercase; cursor: pointer; border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(201, 169, 110, 0.4); transition: all 0.4s ease; text-decoration: none; display: inline-block;
+        }
+        .gold-btn:hover { background: var(--gold-dark); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(201, 169, 110, 0.6); }
+
+        .letter-paper {
+            background: var(--cream); padding: 4rem 3rem; max-width: 90%; width: 650px;
+            border: 1px solid var(--gold-light); box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+            border-radius: 4px; position: relative;
+        }
+        .letter-paper::before, .letter-paper::after {
+            font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--gold-light);
+            opacity: 0.2; position: absolute; line-height: 1;
+        }
+        .letter-paper::before { content: '\201C'; top: 1rem; left: 1.5rem; }
+        .letter-paper::after { content: '\201D'; bottom: 2rem; right: 1.5rem; }
+        .letter-text {
+            font-family: 'Cormorant Garant', serif; font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            font-style: italic; line-height: 1.9; color: var(--charcoal-light); margin: 2rem 0 3rem;
+        }
+
+        /* ===== MUSIC CONTROL BUTTON ===== */
+        .music-btn {
+            position: fixed; bottom: 2rem; right: 2rem; width: 56px; height: 56px;
+            border-radius: 50%; background: var(--charcoal); border: 2px solid var(--gold);
+            color: var(--gold); font-size: 1.3rem; cursor: pointer; z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); transition: all 0.4s ease;
+            opacity: 0; visibility: hidden;
+        }
+        .music-btn.visible { opacity: 1; visibility: visible; }
+        .music-btn:hover { background: var(--gold-dark); color: var(--cream); transform: scale(1.1); }
+        .music-btn.playing { background: var(--gold-dark); color: var(--cream); }
+        .music-btn.playing .music-icon-play { display: none; }
+        .music-btn.playing .music-icon-pause { display: inline; }
+        .music-btn:not(.playing) .music-icon-play { display: inline; }
+        .music-btn:not(.playing) .music-icon-pause { display: none; }
+
+        /* ===== FLOATING DECORATIONS ===== */
+        .floating-elements { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+        .floating-dot { position: absolute; border-radius: 50%; background: var(--gold); opacity: 0.08; animation: float-up linear infinite; }
+        @keyframes float-up {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.08; } 90% { opacity: 0.08; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .invitation { position: relative; z-index: 2; }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; text-align: center; padding: 2rem; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(ellipse at center, var(--blush-light) 0%, transparent 50%);
+            opacity: 0.5; animation: rotate-bg 30s linear infinite;
+        }
+        @keyframes rotate-bg { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .hero-content { position: relative; z-index: 2; margin-bottom: 5rem; }
+        .invitation-label {
+            font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 0.8rem;
+            letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem;
+            opacity: 0; transform: translateY(20px); animation: fadeInUp 1s ease 0.5s forwards;
+        }
+        .hero-ornament {
+            font-size: 1.5rem; color: var(--gold); margin-bottom: 1.5rem;
+            display: flex; align-items: center; justify-content: center; gap: 1rem;
+        }
+        .hero .hero-ornament { opacity: 0; animation: fadeInUp 1s ease 0.7s forwards; }
+        .ornament-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+        .hero-name {
+            font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 8vw, 5.5rem);
+            font-weight: 500; color: var(--charcoal); line-height: 1.1; margin-bottom: 1.5rem;
+            opacity: 0; transform: translateY(30px); animation: fadeInUp 1.2s ease 0.9s forwards;
+        }
+        .hero-name .first-name { display: block; font-style: italic; color: var(--gold-dark); }
+        .hero-age {
+            font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 3vw, 1.6rem);
+            font-weight: 400; color: var(--taupe); letter-spacing: 2px;
+            opacity: 0; transform: translateY(20px); animation: fadeInUp 1s ease 1.2s forwards;
+        }
+        .hero-age span { font-size: clamp(3rem, 8vw, 5rem); font-weight: 600; color: var(--gold); display: block; margin: 0.3rem 0; line-height: 1; }
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+            opacity: 0; animation: fadeInUp 1s ease 1.8s forwards;
+        }
+        .scroll-text { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--taupe); }
+        .scroll-line { width: 1px; height: 40px; background: var(--gold); animation: scrollPulse 2s ease-in-out infinite; }
+        @keyframes scrollPulse { 0%, 100% { transform: scaleY(1); opacity: 0.5; } 50% { transform: scaleY(0.5); opacity: 1; } }
+
+        /* ===== SECTION SHARED ===== */
+        .section { padding: 5rem 2rem; max-width: 800px; margin: 0 auto; text-align: center; }
+        .section-divider { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; }
+        .divider-line { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+        .divider-icon { font-size: 1.2rem; color: var(--gold); }
+        .section-title {
+            font-family: 'Cormorant Garant', serif; font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+        }
+
+        /* ===== PHOTO GALLERY SECTION ===== */
+        .gallery-section { padding: 5rem 2rem; background: var(--charcoal); position: relative; overflow: hidden; }
+        .gallery-section::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at center, rgba(201, 169, 110, 0.06) 0%, transparent 60%);
+        }
+        .gallery-section .section-title, .gallery-section .divider-icon { color: var(--gold-light); }
+        .gallery-section .divider-line { background: linear-gradient(90deg, transparent, var(--gold-dark), transparent); }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+            max-width: 750px; margin: 2rem auto 0; position: relative; z-index: 2;
+        }
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 2px; aspect-ratio: 3 / 4;
+            cursor: pointer; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .gallery-item:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 40%;
+            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent); opacity: 0; transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover::after { opacity: 1; }
+        .gallery-frame {
+            position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid rgba(201, 169, 110, 0.3); border-radius: 1px; pointer-events: none;
+            z-index: 2; transition: border-color 0.4s ease;
+        }
+        .gallery-item:hover .gallery-frame { border-color: rgba(201, 169, 110, 0.6); }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(10px); z-index: 5000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; cursor: pointer;
+        }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox img {
+            max-width: 85%; max-height: 85vh; object-fit: contain; border-radius: 2px;
+            box-shadow: 0 10px 60px rgba(0, 0, 0, 0.5); transform: scale(0.9); transition: transform 0.4s ease;
+        }
+        .lightbox.active img { transform: scale(1); }
+        .lightbox-close {
+            position: absolute; top: 1.5rem; right: 2rem; font-size: 2rem; color: var(--gold-light);
+            cursor: pointer; background: none; border: none; z-index: 5001; transition: transform 0.3s ease;
+        }
+        .lightbox-close:hover { color: var(--white); transform: scale(1.2); }
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%); font-size: 2.5rem; color: var(--gold-light);
+            cursor: pointer; background: none; border: none; padding: 1rem; z-index: 5001;
+        }
+        .lightbox-nav:hover { color: var(--white); }
+        .lightbox-prev { left: 1rem; } .lightbox-next { right: 1rem; }
+
+        /* ===== DETAILS SECTION ===== */
+        .details-section { padding: 5rem 2rem; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 750px; margin: 0 auto; }
+        .detail-card {
+            padding: 2.5rem 1.5rem; background: var(--white); border: 1px solid rgba(201, 169, 110, 0.12);
+            border-radius: 2px; box-shadow: var(--shadow-soft); transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .detail-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: scaleX(0); transition: transform 0.4s ease;
+        }
+        .detail-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); }
+        .detail-card:hover::after { transform: scaleX(1); }
+        .detail-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+        .detail-label { font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+        .detail-value { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 500; color: var(--charcoal); line-height: 1.5; }
+        .detail-sub { font-family: 'Cormorant Garant', serif; font-size: 0.95rem; color: var(--taupe); margin-top: 0.3rem; font-style: italic; }
+
+        /* ===== DRESSCODE & BEBIDAS & REGALOS SECTION ===== */
+        .info-badges-section { padding: 4rem 2rem; text-align: center; }
+        .info-badges-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; max-width: 900px; margin: 0 auto; }
+        .info-badge {
+            display: flex; align-items: center; gap: 1rem; padding: 1.8rem 1.5rem; background: var(--white);
+            border: 1px solid rgba(201, 169, 110, 0.2); box-shadow: var(--shadow-soft);
+            transition: transform 0.4s ease, box-shadow 0.4s ease; flex: 1; min-width: 250px; max-width: 320px;
+        }
+        .info-badge:hover { transform: translateY(-3px); box-shadow: var(--shadow-medium); }
+        .info-badge-icon { font-size: 1.8rem; flex-shrink: 0; }
+        .info-badge-content { text-align: left; }
+        .info-badge-label { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+        .info-badge-value { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 500; color: var(--charcoal); }
+        .info-badge-note { font-family: 'Cormorant Garant', serif; font-size: 0.9rem; color: var(--taupe); font-style: italic; margin-top: 0.2rem; line-height: 1.4; }
+
+        /* ===== COUNTDOWN SECTION ===== */
+        .countdown-section { padding: 5rem 2rem; background: var(--charcoal); color: var(--cream); position: relative; overflow: hidden; }
+        .countdown-section::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at top center, rgba(201, 169, 110, 0.08) 0%, transparent 60%);
+        }
+        .countdown-section .section-title { color: var(--gold-light); }
+        .countdown-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; max-width: 600px; margin: 2rem auto 0; position: relative; z-index: 2; }
+        .countdown-item { text-align: center; min-width: 100px; }
+        .countdown-number { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 600; color: var(--gold); line-height: 1; transition: transform 0.3s ease; }
+        .countdown-label { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); margin-top: 0.5rem; opacity: 0.7; }
+        .countdown-separator { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); opacity: 0.3; align-self: flex-start; margin-top: 0.3rem; }
+
+        /* ===== MAP / LOCATION SECTION ===== */
+        .location-section { padding: 5rem 2rem; background: linear-gradient(180deg, var(--cream) 0%, var(--blush-light) 100%); }
+        .location-card {
+            max-width: 600px; margin: 0 auto; padding: 3rem 2.5rem; background: var(--white);
+            border: 1px solid rgba(201, 169, 110, 0.12); border-radius: 2px; box-shadow: var(--shadow-medium); text-align: center;
+        }
+        .location-pin { font-size: 2.5rem; margin-bottom: 1.5rem; animation: bounce 2s ease-in-out infinite; }
+        .location-name { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.5rem; }
+        .location-address { font-family: 'Cormorant Garant', serif; font-size: 1.15rem; color: var(--taupe); font-style: italic; line-height: 1.6; }
+        .location-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 2rem; padding: 0.9rem 2.5rem;
+            background: var(--charcoal); color: var(--cream); font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase; text-decoration: none; border: none; position: relative; overflow: hidden;
+        }
+        .location-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: var(--gold-dark); transition: left 0.4s ease; z-index: 0;
+        }
+        .location-btn:hover::before { left: 0; }
+        .location-btn span { position: relative; z-index: 1; }
+
+        /* ===== WHATSAPP & PLAYLIST BUTTONS ===== */
+        .whatsapp-section { padding: 4rem 2rem 5rem; text-align: center; background: var(--cream); }
+        .action-btn {
+            display: inline-flex; align-items: center; justify-content: center; padding: 1.2rem 2.5rem;
+            color: #FFFFFF; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 50px;
+            transition: all 0.4s ease; position: relative; z-index: 10; margin: 0.5rem;
+        }
+        .btn-wsp { background: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+        .btn-wsp:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); background: #20BA56; }
+        
+        .btn-spotify { background: #1DB954; box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3); }
+        .btn-spotify:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(29, 185, 84, 0.4); background: #189e47; }
+
+        /* ===== FOOTER ===== */
+        .footer { padding: 4rem 2rem; text-align: center; background: var(--charcoal); color: var(--cream); }
+        .footer-message { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 400; font-style: italic; color: var(--gold-light); margin-bottom: 1.5rem; }
+        .footer-emoji { font-size: 2rem; margin-bottom: 1rem; }
+        .footer-note { font-family: 'Cormorant Garant', serif; font-size: 1rem; color: var(--taupe); font-style: italic; }
+        .footer-ornament { margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+        .footer-ornament .ornament-line { width: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dark), transparent); }
+        .footer-ornament .ornament-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-dark); }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; } .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .section { padding: 3.5rem 1.5rem; }
+            .details-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+            .detail-card, .location-card, .letter-paper { padding: 2.5rem 1.5rem; }
+            .countdown-grid { gap: 1rem; }
+            .countdown-item { min-width: 70px; }
+            .countdown-separator { display: none; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+            .info-badges-grid { flex-direction: column; align-items: center; }
+            .info-badge { max-width: 100%; width: 100%; }
+            .music-btn { width: 48px; height: 48px; bottom: 1.2rem; right: 1.2rem; font-size: 1.1rem; }
+            .envelope-title { font-size: 2rem; }
+            .action-btn { display: flex; width: 100%; }
+        }
+    </style>
+</head>
+<body style="overflow: hidden;">
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-flower">✿</div>
+            <p class="loading-text">Te esperamos</p>
+        </div>
+    </div>
+
+    <div id="introScreen" class="intro-screen">
+        <div class="intro-container">
+            
+            <div id="envelopeView" class="envelope-view">
+                <div class="envelope-icon">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <h2 class="envelope-title">Para ti</h2>
+                <button id="btnOpenEnvelope" class="gold-btn">Abrir Sobre</button>
+            </div>
+
+            <div id="letterView" class="letter-view view-hidden">
+                <div class="letter-paper">
+                    <div class="hero-ornament" style="margin-bottom: 0; opacity: 1; animation: none;">
+                        <span class="ornament-line"></span>
+                        <span>♡</span>
+                        <span class="ornament-line"></span>
+                    </div>
+                    <p class="letter-text">
+                        Con inmensa alegría y el corazón lleno de amor, queremos invitarte a celebrar
+                        los <strong>69 maravillosos años</strong> de nuestra querida <strong>Isbelia</strong>.
+                        <br><br>
+                        Cada año a su lado es un regalo, y cada sonrisa suya ilumina nuestras vidas.
+                        Acompáñanos a brindar por su vida, su amor y su luz.
+                        <br><br>
+                        Tu presencia es el mejor regalo que podemos recibir. ¡Te esperamos!
+                    </p>
+                    <button id="btnContinue" class="gold-btn">Continuar a la invitación</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <button class="music-btn" id="musicBtn" aria-label="Reproducir música">
+        <span class="music-icon-play">▶</span>
+        <span class="music-icon-pause">❚❚</span>
+    </button>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">✕</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">❮</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">❯</button>
+        <img src="" alt="Foto de Isbelia" id="lightboxImg">
+    </div>
+
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <main class="invitation">
+
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <p class="invitation-label">Estás cordialmente invitado(a)</p>
+                <div class="hero-ornament">
+                    <span class="ornament-line"></span>
+                    <span>✿</span>
+                    <span class="ornament-line"></span>
+                </div>
+                <h1 class="hero-name">
+                    Celebremos a
+                    <span class="first-name">Isbelia Gutiérrez</span>
+                </h1>
+                <div class="hero-age">
+                    en sus maravillosos
+                    <span>69</span>
+                    años de vida
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span class="scroll-text">Descubre más</span>
+                <span class="scroll-line"></span>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="section reveal">
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-icon">✦</span>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-title">Momentos inolvidables</p>
+                <div class="gallery-grid">
+                    <div class="gallery-item reveal reveal-delay-1" data-index="0">
+                        <img src="fotos/foto1.jpg" alt="Momento especial de Isbelia" loading="lazy">
+                        <div class="gallery-frame"></div>
+                    </div>
+                    <div class="gallery-item reveal reveal-delay-2" data-index="1">
+                        <img src="fotos/foto2.jpg" alt="Momento especial de Isbelia" loading="lazy">
+                        <div class="gallery-frame"></div>
+                    </div>
+                    <div class="gallery-item reveal reveal-delay-3" data-index="2">
+                        <img src="fotos/foto3.jpg" alt="Momento especial de Isbelia" loading="lazy">
+                        <div class="gallery-frame"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <div class="section">
+                <div class="section-divider reveal">
+                    <span class="divider-line"></span>
+                    <span class="divider-icon">✦</span>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-title reveal">Detalles del evento</p>
+
+                <div class="details-grid">
+                    <div class="detail-card reveal reveal-delay-1">
+                        <div class="detail-icon">📅</div>
+                        <p class="detail-label">Fecha</p>
+                        <p class="detail-value">20 de Junio</p>
+                        <p class="detail-sub">2026</p>
+                    </div>
+
+                    <div class="detail-card reveal reveal-delay-2">
+                        <div class="detail-icon">🕕</div>
+                        <p class="detail-label">Hora</p>
+                        <p class="detail-value">6:00 PM</p>
+                        <p class="detail-sub">Puntualidad apreciada</p>
+                    </div>
+
+                    <div class="detail-card reveal reveal-delay-3">
+                        <div class="detail-icon">📍</div>
+                        <p class="detail-label">Lugar</p>
+                        <p class="detail-value">La Sabanita</p>
+                        <p class="detail-sub">Calle Brasil, Casa 6</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3.5rem;" class="reveal">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumplea%C3%B1os+de+Isbelia&dates=20260620T220000Z/20260621T030000Z&details=%C2%A1Celebremos+juntos+los+69+a%C3%B1os+de+Isbelia!&location=La+Sabanita,+Calle+Brasil,+Casa+6" target="_blank" class="gold-btn">
+                        🗓️ Añadir a mi Calendario
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="info-badges-section">
+            <div class="reveal">
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-icon">✿</span>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-title" style="margin-bottom: 2rem;">Información adicional</p>
+                <div class="info-badges-grid">
+                    <div class="info-badge reveal reveal-delay-1">
+                        <span class="info-badge-icon">👗</span>
+                        <div class="info-badge-content">
+                            <p class="info-badge-label">Vestimenta</p>
+                            <p class="info-badge-value">Casual</p>
+                            <p class="info-badge-note">Viste cómodo y con estilo</p>
+                        </div>
+                    </div>
+                    <div class="info-badge reveal reveal-delay-2">
+                        <span class="info-badge-icon">🥂</span>
+                        <div class="info-badge-content">
+                            <p class="info-badge-label">Bebidas</p>
+                            <p class="info-badge-value">A elección personal</p>
+                            <p class="info-badge-note">Agradecemos traer su bebida de preferencia</p>
+                        </div>
+                    </div>
+                    <div class="info-badge reveal reveal-delay-3">
+                        <span class="info-badge-icon">✉️</span>
+                        <div class="info-badge-content">
+                            <p class="info-badge-label">Regalos</p>
+                            <p class="info-badge-value">Lluvia de Sobres</p>
+                            <p class="info-badge-note">Su presencia es el mejor regalo, pero si desean tener un detalle, habrá un buzón disponible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="countdown-section">
+            <div class="section reveal">
+                <p class="section-title">Cuenta regresiva</p>
+                <div class="countdown-grid">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="countDays">00</div>
+                        <div class="countdown-label">Días</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="countHours">00</div>
+                        <div class="countdown-label">Horas</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="countMinutes">00</div>
+                        <div class="countdown-label">Minutos</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="countSeconds">00</div>
+                        <div class="countdown-label">Segundos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="location-section">
+            <div class="section reveal">
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-icon">✦</span>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-title">Cómo llegar</p>
+                <div class="location-card reveal reveal-delay-1">
+                    <div class="location-pin">📍</div>
+                    <h2 class="location-name">La Sabanita</h2>
+                    <p class="location-address">
+                        Calle Brasil, Casa 6
+                    </p>
+                    <a href="https://maps.app.goo.gl/PueqpjkCyqRsiN8U6" target="_blank" rel="noopener noreferrer" class="location-btn">
+                        <span>Ver en Google Maps →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="whatsapp-section">
+            <div class="section reveal">
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-icon">📱</span>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="section-title" style="margin-bottom: 0.5rem;">Acompáñanos</p>
+                <p style="font-family: 'Cormorant Garant', serif; font-size: 1.1rem; color: var(--taupe); margin-bottom: 2.5rem; font-style: italic;">Confirma tu asistencia y ayúdanos a armar la playlist perfecta para la noche.</p>
+                
+                <div>
+                    <a href="https://music.youtube.com/playlist?list=PLR5x5Cmzzzm0&jct=NUGDBmlV6V4zw1zyYJEzlA" target="_blank" rel="noopener noreferrer" class="action-btn btn-spotify">
+    		    🎵 Sugerir Canciones
+		    </a>
+                    
+                    <a href="https://wa.me/584249211768?text=¡Hola!%20Confirmo%20mi%20asistencia%20al%20cumpleaños%20de%20Isbelia.%20🎉" target="_blank" rel="noopener noreferrer" class="action-btn btn-wsp">
+                        📱 Confirmar Asistencia
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="reveal">
+                <div class="footer-emoji">🎂</div>
+                <p class="footer-message">¡Te esperamos para celebrar juntos!</p>
+                <p class="footer-note">Con amor, la familia de Isbelia Gutiérrez</p>
+                <div class="footer-ornament">
+                    <span class="ornament-line"></span>
+                    <span class="ornament-dot"></span>
+                    <span class="ornament-line"></span>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // ===== LOGICA DE LA CARTA, AUDIO Y CONFETI =====
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let musicPlaying = false;
+
+        const loadingScreen = document.getElementById('loadingScreen');
+        const introScreen = document.getElementById('introScreen');
+        const envelopeView = document.getElementById('envelopeView');
+        const letterView = document.getElementById('letterView');
+        const btnOpenEnvelope = document.getElementById('btnOpenEnvelope');
+        const btnContinue = document.getElementById('btnContinue');
+
+        // Quitar pantalla de carga inicial
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Al presionar "Abrir Sobre"
+        btnOpenEnvelope.addEventListener('click', () => {
+            // 1. Iniciar música
+            bgMusic.volume = 0.4;
+            bgMusic.play().then(() => {
+                musicBtn.classList.add('playing');
+                musicPlaying = true;
+            }).catch(e => console.log('Autoplay bloqueado', e));
+
+            // 2. Disparar Confeti!
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#C9A96E', '#FFFFFF', '#D4BC8B', '#A8884E'],
+                disableForReducedMotion: true
+            });
+
+            // 3. Animación de cambiar sobre por carta
+            envelopeView.classList.add('view-hidden');
+            
+            setTimeout(() => {
+                letterView.classList.remove('view-hidden');
+            }, 600);
+        });
+
+        // Al presionar "Continuar" en la carta
+        btnContinue.addEventListener('click', () => {
+            introScreen.classList.add('fade-out');
+            document.body.style.overflow = '';
+            musicBtn.classList.add('visible');
+
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                revealOnScroll();
+            }, 1000);
+        });
+
+        // ===== CONTROL DE MÚSICA MANUAL =====
+        musicBtn.addEventListener('click', () => {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+                musicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicBtn.classList.add('playing');
+                musicPlaying = true;
+            }
+        });
+
+        // ===== LIGHTBOX GALLERY =====
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const photos = ['fotos/foto1.jpg', 'fotos/foto2.jpg', 'fotos/foto3.jpg'];
+        let currentPhoto = 0;
+
+        function openLightbox(index) {
+            currentPhoto = index;
+            lightboxImg.src = photos[currentPhoto];
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigatePhoto(direction) {
+            currentPhoto = (currentPhoto + direction + photos.length) % photos.length;
+            lightboxImg.src = photos[currentPhoto];
+        }
+
+        galleryItems.forEach((item) => {
+            item.addEventListener('click', () => {
+                const index = parseInt(item.getAttribute('data-index'));
+                openLightbox(index);
+            });
+        });
+
+        lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); navigatePhoto(-1); });
+        lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); navigatePhoto(1); });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigatePhoto(-1);
+            if (e.key === 'ArrowRight') navigatePhoto(1);
+        });
+
+        // ===== FLOATING ELEMENTS =====
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            for (let i = 0; i < 15; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('floating-dot');
+                const size = Math.random() * 8 + 3;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 20 + 15;
+                const delay = Math.random() * 20;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${left}%`;
+                dot.style.animationDuration = `${duration}s`;
+                dot.style.animationDelay = `${delay}s`;
+                container.appendChild(dot);
+            }
+        }
+        createFloatingElements();
+
+        // ===== SCROLL REVEAL =====
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 120;
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+
+        // ===== COUNTDOWN TIMER =====
+        const eventDate = new Date('2026-06-20T18:00:00');
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = eventDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countDays').textContent = '🎉';
+                document.getElementById('countHours').textContent = '¡Hoy!';
+                document.getElementById('countMinutes').textContent = '';
+                document.getElementById('countSeconds').textContent = '';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            const daysEl = document.getElementById('countDays');
+            const hoursEl = document.getElementById('countHours');
+            const minutesEl = document.getElementById('countMinutes');
+            const secondsEl = document.getElementById('countSeconds');
+
+            const prevDays = daysEl.textContent;
+            const prevHours = hoursEl.textContent;
+            const prevMinutes = minutesEl.textContent;
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+
+            if (prevDays !== daysEl.textContent) animateNumber(daysEl);
+            if (prevHours !== hoursEl.textContent) animateNumber(hoursEl);
+            if (prevMinutes !== minutesEl.textContent) animateNumber(minutesEl);
+        }
+
+        function animateNumber(el) {
+            el.style.transform = 'scale(1.1)';
+            setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ===== INTERSECTION OBSERVER =====
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -80px 0px'
+            });
+
+            document.querySelectorAll('.reveal').forEach(el => { observer.observe(el); });
+        }
+    </script>
+</body>
+</html>
